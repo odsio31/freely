@@ -1,0 +1,260 @@
+classDiagram
+  direction TB
+
+    class App {
+      +renderRoutes()
+    }
+    class ProtectedRoute {
+      +canAccess(user, subscription) bool
+    }
+
+    class User {
+      +id: string
+      +name: string
+      +email: string
+      +role: string
+    }
+    class Freelancer {
+      +skills: string[]
+      +hourlyRate: number
+      +rating: number
+    }
+    class Client {
+      +company: string
+    }
+    class Admin {
+      +permissions: string[]
+    }
+
+    class Project {
+      +id: string
+      +title: string
+      +status: string
+      +budget: number
+      +createdAt: Date
+    }
+    class Deliverable {
+      +id: string
+      +projectId: string
+      +title: string
+      +status: string
+      +submittedAt: Date
+      +approvedAt: Date
+    }
+    class Review {
+      +id: string
+      +projectId: string
+      +score: number
+      +comment: string
+    }
+    class Subscription {
+      +id: string
+      +userId: string
+      +userType: string
+      +status: string
+      +startDate: Date
+      +expirationDate: Date
+      +amount: number
+      +notificationSent: bool
+    }
+    class PaymentRequest {
+      +id: string
+      +deliverableId: string
+      +amount: number
+      +status: string
+      +createdAt: Date
+    }
+    class Payment {
+      +id: string
+      +requestId: string
+      +amount: number
+      +method: string
+      +status: string
+      +paidAt: Date
+    }
+    class Message {
+      +id: string
+      +senderId: string
+      +receiverId: string
+      +content: string
+      +sentAt: Date
+    }
+    class Notification {
+      +id: string
+      +userId: string
+      +type: string
+      +message: string
+      +read: bool
+      +createdAt: Date
+    }
+
+    class SubscriptionContext {
+      +subscription: Subscription
+      +isActive: bool
+      +activateSubscription(userId, userType)
+      +renewSubscription(userId, userType)
+      +dismissNotification()
+      +getHistory()
+    }
+    class DeliverableContext {
+      +submitDeliverable(projectId, payload)
+      +approveDeliverable(deliverableId)
+      +requestRevision(deliverableId)
+    }
+    class MessagingContext {
+      +sendMessage(payload)
+      +getConversations(userId)
+    }
+    class NotificationContext {
+      +addNotification(payload)
+      +markAsRead(notificationId)
+      +markAllAsRead()
+      +subscribeToCommentAndReviewEvents()
+    }
+    class LanguageContext {
+      +language: string
+      +setLanguage(code)
+      +t(key) string
+    }
+
+    class subscriptionService {
+      +createSubscription(userId, userType)
+      +getSubscription(userId)
+      +isSubscriptionActive(subscription)
+      +renewSubscription(userId, userType)
+      +deactivateSubscription(userId)
+    }
+    class deliverableService {
+      +createDeliverable(projectId, data)
+      +updateDeliverableStatus(deliverableId, status)
+      +listByProject(projectId)
+    }
+    class projectPublicationService {
+      +publishProject(data)
+      +updateProject(projectId, data)
+      +listProjects(filters)
+      +addCommentToPublication(projectId, commentData)
+      +subscribeToPublicationsUpdate(callback)
+    }
+    class dashboardMetricsService {
+      +getClientMetrics(clientId)
+      +getFreelancerMetrics(freelancerId)
+      +getAdminMetrics()
+    }
+    class freelancerRatingService {
+      +submitFreelancerRating(freelancerId, ratingValue, reviewData)
+      +getFreelancerReviews(freelancerId)
+      +getFreelancerRating(freelancerId)
+    }
+
+    class aiAssistantService {
+      +getAssistantProvider() string
+      +isAssistantLLMConfigured() bool
+      +queryAssistantLLM(messages, role)
+    }
+
+    class AIChatbotAssistant {
+      +detectRole(pathname) string
+      +sendMessage(text)
+      +resetConversation()
+      +renderFloatingPanel()
+    }
+
+    class PublicationCommentEvent {
+      +projectId: string
+      +projectTitle: string
+      +comment: object
+    }
+
+    class FreelancerReviewEvent {
+      +freelancerId: string
+      +review: object
+    }
+    class dashboardThemeService {
+      +getTheme(userType)
+      +setTheme(theme)
+    }
+
+    class DashboardFreelancer {
+      +loadDashboardData()
+      +renderWidgets()
+    }
+    class DashboardClient {
+      +loadDashboardData()
+      +renderWidgets()
+    }
+    class DashboardAdmin {
+      +loadDashboardData()
+      +renderWidgets()
+    }
+    class SubscriptionPage {
+      +activateSubscription()
+      +renewSubscription()
+    }
+    class LoginRegister {
+      +login(credentials)
+      +register(payload)
+      +persistSession()
+    }
+    class SubmitWorkModal {
+      +open(projectId)
+      +submit(payload)
+    }
+    class ReviewDeliverableComponent {
+      +approve(id)
+      +requestChanges(id)
+    }
+    class PaymentRequestModal {
+      +createRequest(deliverableId, amount)
+    }
+
+    User <|-- Freelancer
+    User <|-- Client
+    User <|-- Admin
+
+    Client "(1, 1)" --> "(1, *)" Project : creates
+    Freelancer "(1, 1)" --> "(1, *)" Project : works_on
+    Project "(1, 1)" --> "(1, *)" Deliverable : contains
+    Project "(1, 1)" --> "(1, *)" Review : receives
+    Deliverable "(1, 1)" --> "(0, 1)" PaymentRequest : billing
+    PaymentRequest "(1, 1)" --> "(0, 1)" Payment : settles
+
+    User "(1, 1)" --> "(0, 1)" Subscription : owns
+    User "(1, 1)" --> "(1, *)" Message : sends
+    User "(1, 1)" --> "(1, *)" Notification : receives
+
+    App --> ProtectedRoute
+    App --> AIChatbotAssistant
+    ProtectedRoute --> SubscriptionContext
+
+    LoginRegister --> User
+    SubscriptionPage --> SubscriptionContext
+    SubscriptionContext --> subscriptionService
+
+    DashboardFreelancer --> dashboardMetricsService
+    DashboardClient --> dashboardMetricsService
+    DashboardAdmin --> dashboardMetricsService
+
+    DashboardFreelancer --> DeliverableContext
+    DashboardFreelancer --> MessagingContext
+    DashboardFreelancer --> NotificationContext
+    DashboardFreelancer --> LanguageContext
+
+    SubmitWorkModal --> DeliverableContext
+    ReviewDeliverableComponent --> deliverableService
+    PaymentRequestModal --> PaymentRequest
+    AIChatbotAssistant --> aiAssistantService
+
+    DeliverableContext --> deliverableService
+    MessagingContext --> Message
+    NotificationContext --> Notification
+    NotificationContext --> PublicationCommentEvent
+    NotificationContext --> FreelancerReviewEvent
+
+    projectPublicationService --> Project
+    projectPublicationService --> PublicationCommentEvent
+    freelancerRatingService --> Review
+    freelancerRatingService --> FreelancerReviewEvent
+    dashboardThemeService --> DashboardFreelancer
+    dashboardThemeService --> DashboardClient
+    dashboardThemeService --> DashboardAdmin

@@ -1,0 +1,180 @@
+/* Terms of Service Page Styles */
+.terms-page .quick-nav {
+  background: white;
+  padding: 1rem 0;
+  border-bottom: 1px solid #e5e7eb;
+  position: sticky;
+  top: 4rem;
+  z-index: 40;
+}
+
+.quick-nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  font-size: 0.875rem;
+}
+
+.nav-link {
+  color: #4f46e5;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #4338ca;
+}
+
+.nav-separator {
+  color: #d1d5db;
+}
+
+.terms-content {
+  max-width: 56rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.terms-section {
+  margin-bottom: 2rem;
+}
+
+.terms-section h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 1rem;
+}
+
+.terms-section p {
+  color: #4b5563;
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+
+.terms-list {
+  list-style: disc;
+  padding-left: 2rem;
+  margin: 1rem 0;
+}
+
+.terms-list li {
+  color: #4b5563;
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+}
+
+.terms-box {
+  background: white;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  margin: 1.5rem 0;
+  border-left: 4px solid #4f46e5;
+}
+
+.terms-box-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.terms-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: white;
+  font-size: 1.25rem;
+}
+
+.terms-box h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.disclaimer {
+  background: #fef3c7;
+  border-left: 4px solid #f59e0b;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  margin: 2rem 0;
+  color: #92400e;
+  line-height: 1.6;
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.legal-page section p {
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.terms-page.public-page {
+  background:
+    radial-gradient(circle at 0% 8%, rgba(87, 199, 133, 0.14), transparent 28%),
+    radial-gradient(circle at 100% 0%, rgba(42, 123, 155, 0.14), transparent 32%),
+    #f3f8fb;
+}
+
+.terms-page .public-main {
+  width: min(1200px, calc(100vw - 32px));
+  margin: 80px auto 0;
+  padding: 20px 0 0;
+}
+
+.terms-page .public-hero {
+  margin-top: 16px;
+  border-radius: 24px;
+  padding: 56px 22px;
+  text-align: center;
+  color: #ffffff;
+  background: linear-gradient(120deg, #18506a 0%, #2a7b9b 46%, #57c785 100%);
+  box-shadow: 0 22px 50px rgba(14, 46, 66, 0.2);
+}
+
+.terms-page .public-hero-meta {
+  margin-top: 12px;
+  color: rgba(220, 242, 250, 0.9);
+  font-size: 0.88rem;
+}
+
+.terms-page .public-section {
+  margin-top: 18px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid #e4edf3;
+  box-shadow: 0 14px 32px rgba(16, 36, 51, 0.07);
+  padding: 26px;
+}
+
+.terms-page .public-links-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.terms-page .public-links-row a {
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #eef5fa;
+  color: #18506a;
+  font-size: 0.9rem;
+  border: 1px solid #dde9f1;
+}
+
+.terms-page .public-card {
+  background: #f9fcfe;
+  border: 1px solid #e4edf3;
+  border-radius: 16px;
+  padding: 18px;
+}
+

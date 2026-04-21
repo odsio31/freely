@@ -1,0 +1,72 @@
+@import './DashboardTheme.css';
+
+.client-shell {
+	background:
+		radial-gradient(circle at 12% 10%, rgba(14, 165, 233, 0.1) 0%, transparent 34%),
+		radial-gradient(circle at 84% 16%, rgba(16, 185, 129, 0.08) 0%, transparent 28%),
+		linear-gradient(165deg, var(--dash-bg-base) 0%, #edf7f5 45%, var(--dash-bg-end) 100%);
+}
+
+.client-topbar {
+	background: var(--dash-surface-strong);
+	border-bottom: 1px solid var(--dash-border-strong);
+	backdrop-filter: blur(10px);
+}
+
+.client-nav {
+	background: var(--dash-surface);
+	border: 1px solid var(--dash-border);
+	box-shadow: var(--dash-shadow-medium);
+}
+
+.client-hero {
+	background:
+		linear-gradient(140deg, rgba(8, 145, 178, 0.08), rgba(16, 185, 129, 0.08)),
+		linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.72));
+	border: 1px solid var(--dash-border);
+	box-shadow: var(--dash-shadow-strong);
+}
+
+.client-mini-card {
+	background: var(--dash-surface);
+	border: 1px solid var(--dash-border);
+	border-radius: var(--dash-radius);
+	padding: 1rem;
+	box-shadow: var(--dash-shadow-soft);
+	transition: transform var(--dash-transition), box-shadow var(--dash-transition);
+}
+
+.client-mini-card:hover {
+	transform: translateY(-2px);
+	box-shadow: var(--dash-hover-shadow);
+}
+
+.dashboard-stat-budget .dashboard-stat-budget-value {
+	font-size: clamp(1.35rem, 2.1vw, 2rem);
+	line-height: 1.15;
+	word-break: break-word;
+	overflow-wrap: anywhere;
+}
+
+@media (min-width: 1024px) {
+	.dashboard-stat-budget {
+		grid-column: span 2 / span 2;
+	}
+}
+
+@media (max-width: 1024px) {
+	.client-nav {
+		animation: client-slide-in 220ms ease;
+	}
+}
+
+@keyframes client-slide-in {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}

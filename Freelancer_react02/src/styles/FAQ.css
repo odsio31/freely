@@ -1,0 +1,223 @@
+/* FAQ Page Styles */
+.faq-page .search-bar {
+  position: relative;
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.search-bar input {
+  width: 100%;
+  padding: 1rem 3rem 1rem 3.5rem;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  background: white;
+}
+
+.category-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  margin: 1.5rem 0;
+}
+
+.category-btn {
+  padding: 0.5rem 1.5rem;
+  border: none;
+  border-radius: 9999px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: #f3f4f6;
+  color: #4b5563;
+}
+
+.category-btn.active {
+  background: #4f46e5;
+  color: white;
+}
+
+.category-btn:hover {
+  transform: translateY(-2px);
+}
+
+.faq-list {
+  max-width: 50rem;
+  margin: 2rem auto;
+  space-y: 1rem;
+}
+
+.faq-item {
+  background: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.faq-question {
+  padding: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.3s ease;
+  background: white;
+}
+
+.faq-question:hover {
+  background: #f9fafb;
+}
+
+.question-text {
+  font-weight: 600;
+  color: #111827;
+  padding-right: 1rem;
+}
+
+.chevron {
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+  color: #6b7280;
+}
+
+.chevron.open {
+  transform: rotate(180deg);
+}
+
+.faq-answer {
+  padding: 0 1.5rem 1.5rem;
+  border-top: 1px solid #e5e7eb;
+  color: #4b5563;
+  line-height: 1.8;
+}
+
+.no-results {
+  text-align: center;
+  padding: 3rem;
+  color: #6b7280;
+}
+
+.support-section {
+  background: white;
+  padding: 2rem;
+  text-align: center;
+  border-radius: 0.75rem;
+  margin-top: 2rem;
+}
+
+.support-section h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 1rem;
+}
+
+.support-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.support-link {
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.support-link.primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.support-link.secondary {
+  border: 2px solid #d1d5db;
+  color: #4b5563;
+}
+
+.support-link:hover {
+  transform: translateY(-2px);
+}
+
+.faq-page .faq-question:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.faq-page .faq-answer {
+  padding: 15px 20px;
+  margin-top: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border-left: 4px solid #ffffff;
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+}
+
+.faq-page.public-page {
+  background:
+    radial-gradient(circle at 0% 8%, rgba(87, 199, 133, 0.14), transparent 28%),
+    radial-gradient(circle at 100% 0%, rgba(42, 123, 155, 0.14), transparent 32%),
+    #f3f8fb;
+}
+
+.faq-page .public-main {
+  width: min(1200px, calc(100vw - 32px));
+  margin: 80px auto 0;
+  padding: 20px 0 0;
+}
+
+.faq-page .public-hero {
+  margin-top: 16px;
+  border-radius: 24px;
+  padding: 56px 22px;
+  text-align: center;
+  color: #ffffff;
+  background: linear-gradient(120deg, #18506a 0%, #2a7b9b 46%, #57c785 100%);
+  box-shadow: 0 22px 50px rgba(14, 46, 66, 0.2);
+}
+
+.faq-page .public-section {
+  margin-top: 18px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid #e4edf3;
+  box-shadow: 0 14px 32px rgba(16, 36, 51, 0.07);
+  padding: 26px;
+}
+
+.faq-page .public-card {
+  background: #f9fcfe;
+  border: 1px solid #e4edf3;
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.faq-page .public-btn {
+  border: none;
+  border-radius: 12px;
+  padding: 11px 16px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.faq-page .public-btn-primary {
+  color: #fff;
+  background: linear-gradient(90deg, #2a7b9b 0%, #57c785 100%);
+}
+
+.faq-page .public-btn-secondary {
+  color: #204457;
+  background: #eef5fa;
+  border: 1px solid #d9e8f2;
+}
+
+

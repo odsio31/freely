@@ -1,0 +1,131 @@
+@import './DashboardTheme.css';
+
+.admin-shell {
+	background:
+		radial-gradient(circle at 15% 10%, rgba(18, 52, 86, 0.1) 0%, transparent 35%),
+		radial-gradient(circle at 85% 18%, rgba(180, 83, 9, 0.08) 0%, transparent 28%),
+		linear-gradient(165deg, var(--dash-bg-base) 0%, var(--dash-bg-soft) 52%, var(--dash-bg-end) 100%);
+}
+
+.admin-topbar {
+	background: var(--dash-surface-strong);
+	border-bottom: 1px solid var(--dash-border-strong);
+	backdrop-filter: blur(10px);
+}
+
+.admin-nav {
+	background: var(--dash-surface);
+	border: 1px solid var(--dash-border);
+	box-shadow: var(--dash-shadow-medium);
+}
+
+.admin-hero {
+	background:
+		linear-gradient(135deg, rgba(15, 23, 42, 0.06), rgba(30, 41, 59, 0.02)),
+		linear-gradient(115deg, rgba(2, 132, 199, 0.08), rgba(251, 191, 36, 0.08));
+	border: 1px solid var(--dash-border);
+	box-shadow: var(--dash-shadow-strong);
+}
+
+.admin-mini-card {
+	background: var(--dash-surface);
+	border: 1px solid var(--dash-border);
+	border-radius: var(--dash-radius);
+	padding: 1rem;
+	box-shadow: var(--dash-shadow-soft);
+	transition: transform var(--dash-transition), box-shadow var(--dash-transition);
+}
+
+.admin-mini-card:hover {
+	transform: translateY(-2px);
+	box-shadow: var(--dash-hover-shadow);
+}
+
+@media (max-width: 1024px) {
+	.admin-nav {
+		animation: admin-slide-in 220ms ease;
+	}
+}
+
+@keyframes admin-slide-in {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.admin-statistics-panel {
+	background:
+		linear-gradient(168deg, rgba(255, 255, 255, 0.94) 0%, rgba(248, 250, 252, 0.88) 100%),
+		radial-gradient(circle at 92% 8%, rgba(14, 165, 233, 0.12), transparent 28%);
+}
+
+.admin-stat-pill {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	padding: 0.65rem 0.8rem;
+	border-radius: 0.75rem;
+	background: rgba(255, 255, 255, 0.9);
+	border: 1px solid rgba(148, 163, 184, 0.3);
+	box-shadow: 0 12px 20px -24px rgba(15, 23, 42, 0.9);
+}
+
+.admin-statistics-chart-wrap {
+	border-radius: 0.95rem;
+	padding: 0.9rem 0.75rem 0.8rem;
+	border: 1px solid rgba(148, 163, 184, 0.22);
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(241, 245, 249, 0.72) 100%);
+}
+
+.admin-stat-axis-text {
+	font-size: 12px;
+	fill: #64748b;
+	font-weight: 600;
+}
+
+.admin-stat-legend {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	padding: 0.1rem 0.45rem 0.45rem;
+	font-size: 0.75rem;
+	color: #475569;
+	font-weight: 600;
+}
+
+.admin-stat-legend-item {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.42rem;
+}
+
+.admin-stat-legend-line {
+	width: 1.4rem;
+	height: 0.22rem;
+	border-radius: 999px;
+	display: inline-block;
+}
+
+.admin-stat-legend-line.users {
+	background: #0ea5e9;
+}
+
+.admin-stat-legend-line.clients {
+	background: #1d4ed8;
+}
+
+@media (max-width: 640px) {
+	.admin-statistics-chart-wrap {
+		padding: 0.7rem 0.35rem 0.45rem;
+	}
+
+	.admin-stat-legend {
+		flex-wrap: wrap;
+		gap: 0.7rem;
+	}
+}

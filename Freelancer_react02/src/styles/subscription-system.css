@@ -1,0 +1,345 @@
+/* Subscription Status Component */
+.subscription-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.subscription-status.active {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+  border-left: 4px solid #4caf50;
+}
+
+.subscription-status.expiring {
+  background-color: #fff3e0;
+  color: #e65100;
+  border-left: 4px solid #ff9800;
+}
+
+.subscription-status.expired {
+  background-color: #ffebee;
+  color: #c62828;
+  border-left: 4px solid #f44336;
+}
+
+.subscription-status svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Protected Route Access Denied */
+.access-denied-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+}
+
+.access-denied-card {
+  background: white;
+  border-radius: 12px;
+  padding: 40px;
+  max-width: 500px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.access-denied-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 24px;
+  color: #e74c3c;
+}
+
+.access-denied-card h1 {
+  font-size: 28px;
+  color: #333;
+  margin-bottom: 12px;
+}
+
+.access-denied-card p {
+  font-size: 16px;
+  color: #666;
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+
+.access-denied-button {
+  display: inline-block;
+  background-color: #667eea;
+  color: white;
+  padding: 12px 32px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.access-denied-button:hover {
+  background-color: #764ba2;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* Subscription Renewal Info */
+.renewal-info {
+  margin-bottom: 20px;
+  padding: 12px;
+  background-color: #e3f2fd;
+  border-left: 4px solid #1976d2;
+  border-radius: 4px;
+}
+
+.renewal-info p {
+  margin: 0;
+  color: #1976d2;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.renewal-info svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* Loading Spinner */
+.loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.loading-content {
+  text-align: center;
+}
+
+.loading-spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #667eea;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 16px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+  color: #666;
+  font-size: 16px;
+}
+
+/* Subscription Time Remaining Badge */
+.subscription-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background-color: #f0f0f0;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #333;
+}
+
+.subscription-badge.expiring {
+  background-color: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffc107;
+}
+
+.subscription-badge.expired {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+.subscription-badge svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Notification Alert Styles */
+.notification-badge-expiring {
+  background-color: #ff9800;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.notification-badge-expired {
+  background-color: #f44336;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Subscription History */
+.subscription-history {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  margin-top: 30px;
+  border: 1px solid #e0e0e0;
+}
+
+.subscription-history h3 {
+  font-size: 18px;
+  margin-bottom: 16px;
+  color: #333;
+}
+
+.history-item {
+  padding: 12px;
+  border-left: 3px solid #667eea;
+  margin-bottom: 12px;
+  background-color: #f9f9f9;
+  border-radius: 4px;
+}
+
+.history-item .item-date {
+  font-size: 12px;
+  color: #999;
+  margin-bottom: 4px;
+}
+
+.history-item .item-status {
+  font-weight: 600;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.history-item .item-status.renewed {
+  color: #4caf50;
+}
+
+.history-item .item-status.expired {
+  color: #f44336;
+}
+
+/* Timer Display */
+.subscription-timer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.timer-item {
+  text-align: center;
+  padding: 16px;
+  background-color: #f5f5f5;
+  border-radius: 8px;
+}
+
+.timer-item .timer-value {
+  font-size: 32px;
+  font-weight: bold;
+  color: #667eea;
+}
+
+.timer-item .timer-label {
+  font-size: 12px;
+  color: #999;
+  text-transform: uppercase;
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+.timer-item.expiring .timer-value {
+  color: #ff9800;
+}
+
+.timer-item.expired .timer-value {
+  color: #f44336;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .access-denied-card {
+    padding: 24px;
+  }
+
+  .access-denied-card h1 {
+    font-size: 24px;
+  }
+
+  .subscription-timer {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .subscription-status {
+    flex-wrap: wrap;
+  }
+
+  .loading-spinner {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* Animation pour notifications */
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.notification-enter {
+  animation: slideInDown 0.3s ease-out;
+}
+
+/* Status Indicators */
+.status-indicator {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.status-indicator.active {
+  background-color: #4caf50;
+}
+
+.status-indicator.expiring {
+  background-color: #ff9800;
+}
+
+.status-indicator.expired {
+  background-color: #f44336;
+}
+
+.status-indicator.pending {
+  background-color: #2196f3;
+}

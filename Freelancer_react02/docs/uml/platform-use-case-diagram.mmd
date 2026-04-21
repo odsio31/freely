@@ -1,0 +1,68 @@
+flowchart LR
+    %% UML Use Case Diagram (Mermaid approximation)
+
+    GuestActor["o<br/>/|\\<br/>/ \\<br/>Guest"]
+    ClientActor["o<br/>/|\\<br/>/ \\<br/>Client"]
+    FreelancerActor["o<br/>/|\\<br/>/ \\<br/>Freelancer"]
+    AdminActor["o<br/>/|\\<br/>/ \\<br/>Admin"]
+    GatewayActor["o<br/>/|\\<br/>/ \\<br/>Payment Gateway"]
+
+    subgraph Platform[Freelancer Platform System]
+        UC1((Register Account))
+        UC2((Login))
+        UC3((Browse Services))
+        UC4((Publish Project))
+        UC5((Manage Project))
+        UC6((Submit Deliverable))
+        UC7((Review Deliverable))
+        UC8((Request Revisions))
+        UC9((Create Payment Request))
+        UC10((Pay for Deliverable))
+        UC11((Manage Subscription))
+        UC12((Exchange Messages))
+        UC13((View Notifications))
+        UC14((Rate Freelancer))
+        UC15((View Dashboard))
+        UC16((Moderate Platform Data))
+        UC17((Manage Users and Access))
+    end
+
+    GuestActor --- UC1
+    GuestActor --- UC2
+    GuestActor --- UC3
+
+    ClientActor --- UC2
+    ClientActor --- UC4
+    ClientActor --- UC5
+    ClientActor --- UC7
+    ClientActor --- UC8
+    ClientActor --- UC10
+    ClientActor --- UC11
+    ClientActor --- UC12
+    ClientActor --- UC13
+    ClientActor --- UC14
+    ClientActor --- UC15
+
+    FreelancerActor --- UC2
+    FreelancerActor --- UC5
+    FreelancerActor --- UC6
+    FreelancerActor --- UC9
+    FreelancerActor --- UC11
+    FreelancerActor --- UC12
+    FreelancerActor --- UC13
+    FreelancerActor --- UC15
+
+    AdminActor --- UC2
+    AdminActor --- UC16
+    AdminActor --- UC17
+    AdminActor --- UC15
+
+    GatewayActor --- UC10
+    GatewayActor --- UC11
+
+    UC7 -. includes .-> UC8
+    UC10 -. includes .-> UC9
+    UC15 -. extends .-> UC13
+
+    classDef actor fill:transparent,stroke:transparent,color:#111,font-weight:bold;
+    class GuestActor,ClientActor,FreelancerActor,AdminActor,GatewayActor actor

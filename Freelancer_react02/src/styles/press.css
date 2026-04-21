@@ -1,0 +1,240 @@
+/* Press and Media Page */
+.about-page.public-page {
+  background:
+    radial-gradient(circle at 0% 8%, rgba(87, 199, 133, 0.14), transparent 28%),
+    radial-gradient(circle at 100% 0%, rgba(42, 123, 155, 0.14), transparent 32%),
+    #f3f8fb;
+}
+
+.about-page.public-page .public-hero {
+  margin-top: 80px;
+  border-radius: 24px;
+  padding: 56px 22px;
+  text-align: center;
+  color: #ffffff;
+  background: linear-gradient(120deg, #18506a 0%, #2a7b9b 46%, #57c785 100%);
+  box-shadow: 0 22px 50px rgba(14, 46, 66, 0.2);
+}
+
+.about-page.public-page .public-section {
+  margin-top: 18px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid #e4edf3;
+  box-shadow: 0 14px 32px rgba(16, 36, 51, 0.07);
+  padding: 26px;
+}
+
+/* Press releases list */
+.press-releases-list {
+  max-width: 100%;
+  margin: 2rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.press-item {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border-left: 4px solid #2a7b9b;
+  transition: all 0.3s ease;
+  display: flex;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.press-item:hover {
+  box-shadow: 0 8px 20px rgba(42, 123, 155, 0.15);
+  transform: translateY(-2px);
+}
+
+.press-icon {
+  font-size: 2.5rem;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.press-content {
+  flex: 1;
+}
+
+.press-date {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.press-content h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0 0 0.5rem;
+}
+
+.press-description {
+  color: #4b5563;
+  margin-bottom: 1rem;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.press-link {
+  color: #2a7b9b;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  font-size: 0.95rem;
+}
+
+.press-link:hover {
+  color: #57c785;
+}
+
+/* Press article pages */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #2a7b9b;
+  text-decoration: none;
+  font-weight: 600;
+  margin-bottom: 2rem;
+  transition: all 0.3s ease;
+}
+
+.back-link:hover {
+  color: #57c785;
+  transform: translateX(-5px);
+}
+
+.back-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.article-header {
+  margin-bottom: 2rem;
+}
+
+.article-meta {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.article-date,
+.article-author {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #6b7280;
+  font-size: 0.95rem;
+}
+
+.article-image {
+  width: 100%;
+  max-width: 100%;
+  margin: 2rem 0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.article-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.article-content {
+  max-width: 100%;
+}
+
+.article-lead {
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: #1f2937;
+  line-height: 1.8;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, rgba(42, 123, 155, 0.05) 0%, rgba(87, 199, 133, 0.05) 100%);
+  border-left: 4px solid #2a7b9b;
+  border-radius: 4px;
+}
+
+.article-content h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.article-content h3 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #374151;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.article-content p {
+  color: #4b5563;
+  line-height: 1.8;
+  margin-bottom: 1.25rem;
+  font-size: 1.05rem;
+}
+
+.article-content strong {
+  color: #1f2937;
+  font-weight: 600;
+}
+
+.article-content a {
+  color: #2a7b9b;
+  text-decoration: underline;
+  transition: color 0.3s ease;
+}
+
+.article-content a:hover {
+  color: #57c785;
+}
+
+.article-cta {
+  margin-top: 3rem;
+  padding: 2rem;
+  background: #f9fafb;
+  border-radius: 12px;
+  border: 2px solid #e5e7eb;
+}
+
+@media (max-width: 768px) {
+  .press-item {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .article-meta {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .article-content h2 {
+    font-size: 1.5rem;
+  }
+
+  .article-content h3 {
+    font-size: 1.2rem;
+  }
+
+  .article-lead {
+    font-size: 1.05rem;
+  }
+}
+

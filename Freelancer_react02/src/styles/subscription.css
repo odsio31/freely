@@ -1,0 +1,250 @@
+.subscription-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 16px;
+  background:
+    radial-gradient(circle at 18% 14%, rgba(83, 237, 160, 0.2), transparent 34%),
+    radial-gradient(circle at 88% 8%, rgba(42, 123, 155, 0.24), transparent 36%),
+    linear-gradient(140deg, #0f2735 0%, #184353 52%, #1e615f 100%);
+}
+
+.subscription-page .subscription-card {
+  width: 100%;
+  max-width: 640px;
+  background: rgba(6, 20, 30, 0.36);
+  backdrop-filter: blur(14px);
+  border-radius: 24px;
+  border: 1px solid rgba(198, 236, 250, 0.24);
+  padding: 30px;
+  color: #ecf8ff;
+  box-shadow: 0 28px 55px rgba(2, 10, 22, 0.38);
+}
+
+.subscription-page .subscription-kicker {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #bdeef2;
+  font-weight: 700;
+}
+
+.subscription-page .subscription-header h1 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  line-height: 1.2;
+  margin: 0 0 8px;
+  color: #ffffff;
+}
+
+.subscription-page .subtitle {
+  color: rgba(227, 244, 251, 0.9);
+  margin: 0 0 20px;
+}
+
+.subscription-page .renewal-info {
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  border-left: 4px solid #7dd3fc;
+  border-radius: 10px;
+  background: rgba(125, 211, 252, 0.14);
+}
+
+.subscription-page .renewal-info p {
+  margin: 0;
+  color: #caecff;
+  font-size: 0.9rem;
+}
+
+.subscription-page .activation-info {
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  border-left: 4px solid #86efac;
+  border-radius: 10px;
+  background: rgba(34, 197, 94, 0.14);
+}
+
+.subscription-page .activation-info p {
+  margin: 0;
+  color: #d6ffe6;
+  font-size: 0.9rem;
+}
+
+.subscription-page .price {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 14px;
+  color: #ffffff;
+}
+
+.subscription-page .price span {
+  font-size: 1rem;
+  font-weight: 500;
+  color: rgba(227, 244, 251, 0.84);
+}
+
+.subscription-page .ccp-box {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(220, 242, 250, 0.2);
+  padding: 14px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.subscription-page .ccp-box p {
+  margin: 0 0 6px;
+}
+
+.subscription-page .ccp-box p:last-child {
+  margin-bottom: 0;
+}
+
+.subscription-page .instructions {
+  font-size: 0.92rem;
+  color: rgba(227, 244, 251, 0.88);
+  margin-bottom: 18px;
+}
+
+.subscription-page .upload-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.subscription-page .upload-box,
+.subscription-page .receipt-preview {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px dashed rgba(220, 242, 250, 0.28);
+  padding: 18px;
+  text-align: center;
+  border-radius: 14px;
+  transition: 0.25s ease;
+}
+
+.subscription-page .upload-box:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.subscription-page .submit-btn {
+  padding: 14px 18px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, rgba(42, 123, 155, 1) 0%, rgba(87, 199, 133, 1) 100%);
+  color: #05342f;
+  font-weight: 700;
+  font-size: 0.94rem;
+  cursor: pointer;
+  transition: 0.25s;
+  width: 100%;
+}
+
+.subscription-page .submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 26px rgba(5, 52, 47, 0.3);
+}
+
+.subscription-page .submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.subscription-page .upload-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.subscription-page .upload-text {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.subscription-page .upload-hint {
+  font-size: 0.78rem;
+  color: rgba(227, 244, 251, 0.74);
+}
+
+.subscription-page .receipt-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.subscription-page .preview-header h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.subscription-page .preview-image {
+  max-width: 100%;
+  max-height: 260px;
+  border-radius: 10px;
+  object-fit: contain;
+}
+
+.subscription-page .preview-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.subscription-page .change-btn {
+  flex: 1;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #ecf8ff;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.86rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.subscription-page .change-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.subscription-page .success-message {
+  background: rgba(34, 197, 94, 0.14);
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  padding: 10px 12px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #bbf7d0;
+  font-size: 0.85rem;
+}
+
+.subscription-page .success-message p {
+  margin: 0;
+}
+
+.subscription-page .success-message svg,
+.subscription-page .instruction-item svg {
+  flex-shrink: 0;
+}
+
+.subscription-page .instruction-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .subscription-page {
+    padding: 14px;
+  }
+
+  .subscription-page .subscription-card {
+    padding: 20px 16px;
+    border-radius: 18px;
+  }
+}
